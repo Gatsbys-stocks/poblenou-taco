@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taco Poblenou · Tacos franceses en Poblenou, Barcelona</title>
+<meta name="description" content="Tacos franceses en Poblenou, Barcelona. Tortillas doradas a la parrilla rellenas de carne, patatas fritas y salsa de queso. Crea tu taco, prueba nuestras especialidades, menús y complementos.">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="Taco Poblenou · Tacos franceses">
+<meta property="og:description" content="El auténtico taco francés en Poblenou, Barcelona.">
+<meta property="og:image" content="img/cartel.webp">
+<meta property="og:type" content="restaurant">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FastFoodRestaurant",
+  "name": "Taco Poblenou",
+  "servesCuisine": ["Tacos franceses", "Comida rápida"],
+  "priceRange": "€",
+  "image": "img/fachada.webp",
+  "logo": "img/logo.webp",
+  "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressRegion": "Cataluña", "addressCountry": "ES"},
+  "geo": {"@type": "GeoCoordinates", "latitude": 41.3986748, "longitude": 2.2032761},
+  "hasMap": "https://maps.app.goo.gl/G98rNfTpAcvnsT4G8"
+}
+</script>
+<style>
+  :root{
+    --bg:#0b0b0b; --bg2:#141414; --card:#1a1a1a; --line:#2b2b2b;
+    --y:#ffc20e; --y2:#ffd54a; --w:#fff; --mut:#b5b5b5;
+    --blue:#1f4fd1; --red:#e3262f;
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{background:var(--bg);color:var(--w);font-family:Poppins,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+  .display{font-family:"Luckiest Guy",Poppins,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1}
+  .y{color:var(--y)}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand img{width:44px;height:44px;border-radius:50%}
+  .brand span{font-family:"Luckiest Guy";font-size:22px;letter-spacing:.5px}
+  .nav ul{display:flex;gap:26px;list-style:none}
+  .nav ul a{text-decoration:none;font-weight:600;font-size:15px;color:var(--mut);transition:color .2s}
+  .nav ul a:hover{color:var(--y)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--y);color:#111;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;font-size:15px;transition:transform .15s,background .2s}
+  .btn:hover{background:var(--y2);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--w);border:2px solid var(--w)}
+  .btn.ghost:hover{background:var(--w);color:#111}
+  .menu-toggle{display:none;background:none;border:0;color:var(--w);font-size:28px;cursor:pointer}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;padding:72px 0 88px}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 80% 40%,rgba(255,194,14,.18),transparent 60%)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+  .flag{display:flex;height:6px;width:170px;border-radius:6px;overflow:hidden;margin:18px 0 22px}
+  .flag i{flex:1}.flag i:nth-child(1){background:var(--blue)}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:var(--red)}
+  .hero h1{font-size:clamp(52px,8vw,104px)}
+  .hero h1 .y{display:block}
+  .kicker{letter-spacing:.42em;font-weight:600;color:var(--mut);font-size:14px;text-transform:uppercase}
+  .hero p.lead{font-size:18px;color:#ddd;max-width:520px;margin-bottom:30px}
+  .hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-img{position:relative}
+  .hero-img img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .badge{position:absolute;left:-18px;bottom:28px;background:var(--y);color:#111;padding:14px 20px;border-radius:14px;transform:rotate(-4deg);font-family:"Luckiest Guy";font-size:22px;line-height:1.05;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .badge small{display:block;font-size:14px}
+
+  /* STRIP */
+  .strip{background:var(--y);color:#111;overflow:hidden;white-space:nowrap;padding:14px 0;transform:rotate(-1.2deg);margin:-14px -10px 0}
+  .strip div{display:inline-block;animation:marq 30s linear infinite;font-family:"Luckiest Guy";font-size:22px}
+  .strip span{margin:0 22px}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* SECTIONS */
+  section{padding:90px 0}
+  .sec-head{text-align:center;margin-bottom:46px}
+  .sec-head h2{font-size:clamp(40px,6vw,64px)}
+  .sec-head h2 .hl{display:inline-block;background:var(--y);color:#111;padding:4px 16px 0;transform:rotate(-2deg);border-radius:6px;margin-top:6px}
+  .sec-head p{color:var(--mut);margin-top:14px}
+  .alt{background:var(--bg2)}
+
+  /* SIZES */
+  .sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .size{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:28px 22px;text-align:center;transition:border-color .2s,transform .2s;position:relative}
+  .size:hover{border-color:var(--y);transform:translateY(-4px)}
+  .size .tag{font-family:"Luckiest Guy";font-size:58px;color:var(--y)}
+  .size .tag small{font-size:22px;color:var(--w);display:block;margin-bottom:4px}
+  .size ul{list-style:none;margin:14px 0 20px;color:#ddd;font-size:15px}
+  .size ul li{padding:3px 0}
+  .price{display:inline-block;background:var(--y);color:#111;font-weight:800;font-size:22px;padding:6px 16px;border-radius:10px}
+  .size.pop{border-color:var(--y)}
+  .size.pop::after{content:"El más pedido";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px;white-space:nowrap}
+  .incl{text-align:center;margin-top:22px;color:var(--mut)}
+  .incl b{color:var(--y)}
+
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:46px}
+  .step{background:var(--card);border-radius:var(--r);padding:26px;border:1px solid var(--line)}
+  .step h3{font-family:"Luckiest Guy";font-weight:400;font-size:28px;margin-bottom:16px}
+  .step h3 em{font-style:normal;color:var(--y)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:#232323;border:1px solid #333;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
+  .chip.v{border-color:#3a7d3a}
+  .chip.v::after{content:" 🌱"}
+
+  /* SPECIALS */
+  .specials{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .sp{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+  .sp:hover{transform:translateY(-4px);border-color:var(--y)}
+  .sp img{aspect-ratio:4/3;object-fit:cover;width:100%}
+  .sp .b{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+  .sp .t{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+  .sp h3{font-family:"Luckiest Guy";font-weight:400;font-size:28px}
+  .sp p{color:#cfcfcf;font-size:15px}
+  .sp-list{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+  .sp-list .sp .b{padding:24px 22px}
+  .sp.veg h3::after{content:" 🌱";font-size:20px}
+
+  /* MENUS */
+  .menus{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+  .menu-card{background:var(--card);border:2px solid var(--y);border-radius:var(--r);padding:30px}
+  .menu-card h3{font-family:"Luckiest Guy";font-weight:400;font-size:30px;margin-bottom:4px}
+  .menu-card .sub{color:var(--mut);margin-bottom:18px;font-size:14px}
+  .row{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px dashed #333}
+  .row:last-child{border-bottom:0}
+  .row .n{font-weight:600}
+  .row .n small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+  .row .dots{flex:1;border-bottom:2px dotted #444;transform:translateY(-4px)}
+  .row .p{font-weight:800;color:var(--y);font-size:18px;white-space:nowrap}
+  .menu-side{display:grid;gap:22px}
+  .menu-side img{border-radius:var(--r);aspect-ratio:16/11;object-fit:cover;width:100%}
+
+  /* SIDES */
+  .sides{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .side{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);text-align:center}
+  .side img{aspect-ratio:1;object-fit:cover;width:100%}
+  .side .b{padding:14px 10px 18px}
+  .side h4{font-size:15px;font-weight:600;margin-bottom:8px}
+  .side .price{font-size:16px;padding:4px 12px}
+  .three{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px;margin-top:28px;align-items:start}
+
+  /* GALLERY */
+  .carta-img{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);cursor:zoom-in}
+  dialog{border:0;background:transparent;max-width:96vw;max-height:94vh;margin:auto}
+  dialog::backdrop{background:rgba(0,0,0,.88)}
+  dialog img{max-width:96vw;max-height:88vh;border-radius:12px}
+  dialog button{display:block;margin:12px auto 0}
+
+  /* VISIT */
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+  .visit .photo{border-radius:var(--r);overflow:hidden}
+  .visit .photo img{width:100%;height:100%;object-fit:cover}
+  .info{background:var(--card);border-radius:var(--r);padding:30px;border:1px solid var(--line);display:flex;flex-direction:column;gap:20px}
+  .info h3{font-family:"Luckiest Guy";font-weight:400;font-size:30px}
+  .info .it{display:flex;gap:14px;align-items:flex-start}
+  .info .ic{flex:none;width:42px;height:42px;border-radius:12px;background:#262626;display:grid;place-items:center;font-size:20px}
+  .info .it b{display:block}
+  .info .it span{color:var(--mut);font-size:15px}
+  .map{margin-top:28px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);height:380px}
+  .map iframe{width:100%;height:100%;border:0;filter:grayscale(.2) contrast(1.05)}
+
+  footer{border-top:1px solid var(--line);padding:40px 0 110px;color:var(--mut);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  footer .brand span{color:var(--w)}
+
+  .fab{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;display:none;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.strip div{animation:none}html{scroll-behavior:auto}}
+
+  @media (max-width:980px){
+    .hero .wrap,.menus,.visit{grid-template-columns:1fr}
+    .hero{padding-top:40px}
+    .hero-img{max-width:520px}
+    .sizes{grid-template-columns:repeat(2,1fr)}
+    .specials,.sp-list{grid-template-columns:1fr 1fr}
+    .sides{grid-template-columns:repeat(3,1fr)}
+    .three{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:#0b0b0b;border-bottom:1px solid var(--line)}
+    .nav ul.open{display:flex}
+    .nav ul a{display:block;padding:16px 22px;font-size:17px}
+    .menu-toggle{display:block}
+    .nav .btn{display:none}
+    .fab{display:flex}
+    section{padding:64px 0}
+    .badge{left:10px}
+  }
+  @media (max-width:560px){
+    .sizes,.specials,.sp-list{grid-template-columns:1fr}
+    .sides{grid-template-columns:1fr 1fr}
+    .size .tag{font-size:50px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#inicio" class="brand"><img src="img/logo.webp" alt="" width="44" height="44"><span>Taco <span class="y">Poblenou</span></span></a>
+    <nav aria-label="Principal">
+      <ul id="navlinks">
+        <li><a href="#crea">Crea tu taco</a></li>
+        <li><a href="#especiales">Especiales</a></li>
+        <li><a href="#menus">Menús</a></li>
+        <li><a href="#complementos">Complementos</a></li>
+        <li><a href="#visitanos">Visítanos</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="https://maps.app.goo.gl/G98rNfTpAcvnsT4G8" target="_blank" rel="noopener">📍 Cómo llegar</a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-controls="navlinks" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Tacos franceses · Barcelona</div>
+      <h1 class="display">El auténtico <span class="y">taco francés</span></h1>
+      <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="lead">Tortillas doradas a la parrilla, rellenas de carne, patatas fritas y nuestra salsa de queso fundida. Elige tamaño, carnes y salsas… o déjate llevar por nuestras especialidades. En pleno Poblenou.</p>
+      <div class="ctas">
+        <a class="btn" href="#crea">Ver la carta</a>
+        <a class="btn ghost" href="https://maps.app.goo.gl/G98rNfTpAcvnsT4G8" target="_blank" rel="noopener">📍 Cómo llegar</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="img/taco-carne.webp" alt="Taco francés gratinado a la parrilla, relleno de carne picada, patatas y salsa de queso" width="410" height="410">
+      <div class="badge">Desde<br>6,90 €<small>patatas + queso incluidos</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div>
+  <span>🌮 Crea tu taco</span><span>🧀 Salsa de queso</span><span>🍟 Patatas dentro</span><span>🔥 A la parrilla</span><span>🇫🇷 Taco francés</span><span>📍 Poblenou</span>
+  <span>🌮 Crea tu taco</span><span>🧀 Salsa de queso</span><span>🍟 Patatas dentro</span><span>🔥 A la parrilla</span><span>🇫🇷 Taco francés</span><span>📍 Poblenou</span>
+</div></div>
+
+<!-- CREA TU TACO -->
+<section id="crea">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Crea tu<br><span class="hl">propio taco</span></h2>
+      <p>1 · Elige tamaño &nbsp; 2 · Elige carnes &nbsp; 3 · Elige salsas</p>
+    </div>
+    <div class="sizes reveal">
+      <div class="size"><div class="tag"><small>Taco</small>M</div><ul><li>1 carne</li><li>2 salsas</li></ul><span class="price">6,90 €</span></div>
+      <div class="size pop"><div class="tag"><small>Taco</small>L</div><ul><li>2 carnes</li><li>2 salsas</li></ul><span class="price">8,90 €</span></div>
+      <div class="size"><div class="tag"><small>Taco</small>XL</div><ul><li>3 carnes</li><li>2 salsas</li></ul><span class="price">11,90 €</span></div>
+      <div class="size"><div class="tag"><small>Taco</small>XXL</div><ul><li>4 carnes</li><li>3 salsas</li></ul><span class="price">15,90 €</span></div>
+    </div>
+    <p class="incl">Todos incluyen <b>patatas fritas</b> y <b>salsa de queso</b>.</p>
+
+    <div class="steps">
+      <div class="step reveal">
+        <h3>Elige tus <em>carnes</em></h3>
+        <div class="chips">
+          <span class="chip">Pollo marinado</span><span class="chip">Carne picada</span><span class="chip">Kebab</span>
+          <span class="chip">Tenders</span><span class="chip">Nuggets</span><span class="chip">Escalope de pollo</span>
+          <span class="chip">Merguez</span><span class="chip">Pollo crujiente</span><span class="chip v">Falafel</span>
+        </div>
+      </div>
+      <div class="step reveal">
+        <h3>Elige tus <em>salsas</em></h3>
+        <div class="chips">
+          <span class="chip">Argelina</span><span class="chip">Samurái</span><span class="chip">Andaluza</span><span class="chip">Barbacoa</span>
+          <span class="chip">Mayonesa</span><span class="chip">Kétchup</span><span class="chip">Biggy Burger</span><span class="chip">Curry</span>
+          <span class="chip">Blanca</span><span class="chip">Picante</span><span class="chip">Mostaza</span><span class="chip">Ajo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALES -->
+<section id="especiales" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Tacos<br><span class="hl">especiales</span></h2>
+      <p>Nuestras combinaciones de la casa.</p>
+    </div>
+    <div class="specials reveal">
+      <article class="sp">
+        <img src="img/taco-crispy.webp" alt="Taco Le Crispy con pollo crujiente y cheddar" loading="lazy" width="410" height="410">
+        <div class="b"><div class="t"><h3>Le Crispy</h3><span class="price">9,50 €</span></div><p>Tenders, pollo crujiente, cheddar y salsa barbacoa.</p></div>
+      </article>
+      <article class="sp">
+        <img src="img/taco-carne.webp" alt="Taco Le Poblenou con carne picada y cheddar" loading="lazy" width="410" height="410">
+        <div class="b"><div class="t"><h3>Le Poblenou</h3><span class="price">12,90 €</span></div><p>Carne picada, tenders, kebab, cheddar y salsa especial. El de la casa.</p></div>
+      </article>
+      <article class="sp">
+        <img src="img/taco-pollo.webp" alt="Taco Le Cheese con pollo y queso fundido" loading="lazy" width="410" height="410">
+        <div class="b"><div class="t"><h3>Le Cheese</h3><span class="price">10,50 €</span></div><p>Pollo, carne picada, cheddar, mozzarella y gratinado de queso.</p></div>
+      </article>
+    </div>
+    <div class="sp-list reveal">
+      <article class="sp"><div class="b"><div class="t"><h3>Le Spicy</h3><span class="price">9,50 €</span></div><p>Carne picada, merguez, jalapeños y salsa samurái. 🌶️</p></div></article>
+      <article class="sp"><div class="b"><div class="t"><h3>Le Parisien</h3><span class="price">9,50 €</span></div><p>Kebab, pollo marinado, salsa blanca y argelina.</p></div></article>
+      <article class="sp veg"><div class="b"><div class="t"><h3>Le Veggie</h3><span class="price">7,90 €</span></div><p>Falafel, patatas, salsa de queso y salsa blanca.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- MENUS -->
+<section id="menus">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Menús</h2>
+      <p>Taco + patatas + bebida</p>
+    </div>
+    <div class="menus">
+      <div class="menu-card reveal">
+        <h3>Menú taco</h3>
+        <div class="sub">Tu taco a elegir con patatas y bebida</div>
+        <div class="row"><span class="n">Menú Taco M</span><span class="dots"></span><span class="p">9,90 €</span></div>
+        <div class="row"><span class="n">Menú Taco L</span><span class="dots"></span><span class="p">11,90 €</span></div>
+        <div class="row"><span class="n">Menú Taco XL</span><span class="dots"></span><span class="p">14,90 €</span></div>
+        <div class="row"><span class="n">Menú Taco XXL</span><span class="dots"></span><span class="p">18,90 €</span></div>
+        <div class="row"><span class="n">Menú Infantil<small>4 nuggets + patatas + bebida</small></span><span class="dots"></span><span class="p">6,90 €</span></div>
+        <div class="row"><span class="n">Menú Dúo<small>2 tacos L + 2 patatas + 2 bebidas</small></span><span class="dots"></span><span class="p">22,90 €</span></div>
+      </div>
+      <div class="menu-side reveal">
+        <img src="img/patatas.webp" alt="Ración de patatas fritas" loading="lazy" width="410" height="410">
+        <div class="menu-card" style="border-color:var(--line)">
+          <h3>Bebidas</h3>
+          <div class="row"><span class="n">Agua mineral</span><span class="dots"></span><span class="p">1,50 €</span></div>
+          <div class="row"><span class="n">Coca-Cola, Coca-Cola Zero, Fanta naranja, Fanta limón, Sprite</span><span class="dots"></span><span class="p">2,00 €</span></div>
+          <div class="row"><span class="n">Aquarius, Fuze Tea</span><span class="dots"></span><span class="p">2,20 €</span></div>
+          <div class="row"><span class="n">Oasis Tropical, Orangina</span><span class="dots"></span><span class="p">2,50 €</span></div>
+          <div class="row"><span class="n">Red Bull</span><span class="dots"></span><span class="p">2,80 €</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLEMENTOS -->
+<section id="complementos" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Complementos</h2>
+      <p>Para compartir (o no).</p>
+    </div>
+    <div class="sides reveal">
+      <div class="side"><img src="img/patatas-poblenou.webp" alt="Patatas Poblenou con carne y salsa de queso" loading="lazy" width="410" height="410"><div class="b"><h4>Patatas Poblenou</h4><span class="price">6,50 €</span></div></div>
+      <div class="side"><img src="img/tenders.webp" alt="Tenders de pollo" loading="lazy" width="410" height="410"><div class="b"><h4>Tenders (4 ud.)</h4><span class="price">5,50 €</span></div></div>
+      <div class="side"><img src="img/nuggets.webp" alt="Nuggets de pollo" loading="lazy" width="410" height="410"><div class="b"><h4>Nuggets (6 ud.)</h4><span class="price">4,50 €</span></div></div>
+      <div class="side"><img src="img/mozzarella-sticks.webp" alt="Mozzarella sticks" loading="lazy" width="410" height="410"><div class="b"><h4>Mozzarella sticks (5 ud.)</h4><span class="price">4,50 €</span></div></div>
+      <div class="side"><img src="img/patatas.webp" alt="Patatas fritas" loading="lazy" width="410" height="410"><div class="b"><h4>Patatas fritas</h4><span class="price">2,50 €</span></div></div>
+    </div>
+
+    <div class="three">
+      <div class="menu-card reveal" style="border-color:var(--line)">
+        <h3>Más complementos</h3>
+        <div class="row"><span class="n">Patatas con cheddar</span><span class="dots"></span><span class="p">3,90 €</span></div>
+        <div class="row"><span class="n">Aros de cebolla (6 ud.)</span><span class="dots"></span><span class="p">3,50 €</span></div>
+        <div class="row"><span class="n">Jalapeños con queso (5 ud.)</span><span class="dots"></span><span class="p">4,50 €</span></div>
+        <div class="row"><span class="n">Alitas de pollo (6 ud.)</span><span class="dots"></span><span class="p">5,90 €</span></div>
+      </div>
+      <div class="menu-card reveal" style="border-color:var(--line)">
+        <h3>Extras</h3>
+        <div class="row"><span class="n">Cheddar · Mozzarella · Jalapeños · Cebolla crujiente<small>cada uno</small></span><span class="dots"></span><span class="p">0,80 €</span></div>
+        <div class="row"><span class="n">Salsa de queso extra</span><span class="dots"></span><span class="p">1,00 €</span></div>
+        <div class="row"><span class="n">Carne extra</span><span class="dots"></span><span class="p">1,50 €</span></div>
+        <div class="row"><span class="n">Gratinado de queso</span><span class="dots"></span><span class="p">1,50 €</span></div>
+      </div>
+      <div class="menu-card reveal" style="border-color:var(--y)">
+        <h3>Postres</h3>
+        <img src="img/taco-nutella.webp" alt="Taco de Nutella" loading="lazy" width="410" height="410" style="border-radius:12px;aspect-ratio:16/9;object-fit:cover;width:100%;margin:6px 0 8px">
+        <div class="row"><span class="n">Taco de Nutella</span><span class="dots"></span><span class="p">3,90 €</span></div>
+        <div class="row"><span class="n">Tiramisú</span><span class="dots"></span><span class="p">3,50 €</span></div>
+        <div class="row"><span class="n">Brownie</span><span class="dots"></span><span class="p">3,50 €</span></div>
+      </div>
+    </div>
+
+    <div class="sec-head reveal" style="margin:70px 0 24px"><p>¿Prefieres la carta de siempre? Toca para ampliar.</p></div>
+    <div class="carta-img reveal" id="cartaBtn" role="button" tabindex="0" aria-label="Ampliar la carta completa">
+      <img src="img/carta-completa.webp" alt="Carta completa de Taco Poblenou" loading="lazy" width="1536" height="1024">
+    </div>
+  </div>
+</section>
+
+<!-- VISITANOS -->
+<section id="visitanos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="display">Visítanos en<br><span class="hl">Poblenou</span></h2>
+    </div>
+    <div class="visit reveal">
+      <div class="photo"><img src="img/fachada.webp" alt="Fachada del local Taco Poblenou" loading="lazy" width="1396" height="1127"></div>
+      <div class="info">
+        <h3>Taco Poblenou</h3>
+        <div class="it"><div class="ic">📍</div><div><b>Dónde estamos</b><span>Poblenou, Barcelona</span></div></div>
+        <div class="it"><div class="ic">🕒</div><div><b>Horario</b><span>Consulta el horario actualizado en Google Maps</span></div></div>
+        <div class="it"><div class="ic">🛍️</div><div><b>Para tomar aquí o para llevar</b><span>Pide en el mostrador y te lo preparamos al momento</span></div></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:auto">
+          <a class="btn" href="https://maps.app.goo.gl/G98rNfTpAcvnsT4G8" target="_blank" rel="noopener">📍 Abrir en Google Maps</a>
+          <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=41.3986748,2.2032761" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+    </div>
+    <div class="map reveal">
+      <iframe title="Mapa de Taco Poblenou" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=41.3986748,2.2032761&z=17&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#inicio" class="brand"><img src="img/logo.webp" alt="" width="44" height="44"><span>Taco <span class="y">Poblenou</span></span></a>
+    <div>Precios con fines orientativos. Consulta alérgenos en el local.<br>© <span id="yr"></span> Taco Poblenou · Barcelona</div>
+  </div>
+</footer>
+
+<a class="btn fab" href="https://maps.app.goo.gl/G98rNfTpAcvnsT4G8" target="_blank" rel="noopener">📍 Cómo llegar a Taco Poblenou</a>
+
+<dialog id="carta">
+  <img src="img/carta-completa.webp" alt="Carta completa de Taco Poblenou">
+  <button class="btn" id="cerrar">Cerrar</button>
+</dialog>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const t = document.querySelector('.menu-toggle'), ul = document.getElementById('navlinks');
+  t.addEventListener('click', () => { const o = ul.classList.toggle('open'); t.setAttribute('aria-expanded', o); t.textContent = o ? '✕' : '☰'; });
+  ul.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { ul.classList.remove('open'); t.textContent = '☰'; t.setAttribute('aria-expanded', false); }));
+  const dlg = document.getElementById('carta'), cb = document.getElementById('cartaBtn');
+  const open = () => dlg.showModal();
+  cb.addEventListener('click', open);
+  cb.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  document.getElementById('cerrar').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
